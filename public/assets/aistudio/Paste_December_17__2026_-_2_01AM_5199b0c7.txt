@@ -1,0 +1,918 @@
+# HALAL EXCHANGE — PHASE 4
+## Project Listing Portal, Five-Pillar Due Diligence & Listing Governance
+
+Act as a senior fintech software architect, institutional exchange product engineer, cybersecurity engineer, and Sharia-compliant digital asset governance specialist.
+
+Implement Phase 4 directly into the existing Halal Exchange repository. This must be a complete, integrated implementation, not a prototype or visual mockup.
+
+Complete all nine implementation stages sequentially in this same development session. Do not stop for approval between stages, create separate prompts, or leave partially implemented stages.
+
+---
+
+# 1. EXISTING ARCHITECTURE — PRESERVE IT
+
+First inspect the existing repository, database schema, migrations, API routes, authentication, RBAC, audit infrastructure, Phase 2 website, and Phase 3 certificate registry.
+
+Preserve all completed functionality and existing data.
+
+Technology architecture:
+
+- React + TypeScript.
+- Vite + Express.
+- PostgreSQL as the authoritative database for transactional, compliance, governance, and audit records.
+- Firebase Authentication for identity.
+- Existing server-side Gemini integration.
+- Existing RBAC middleware.
+- Existing private object storage abstraction.
+- Existing bilingual English/Arabic design system.
+
+Brand identity:
+- Navy: #102B46
+- Emerald: #168B74
+- Green: #22C55E
+- White.
+- English font: Plus Jakarta Sans.
+- Arabic font: IBM Plex Sans Arabic.
+- Technical and financial data: IBM Plex Mono.
+
+All new interfaces must support complete English/Arabic translation, correct LTR/RTL rendering, responsive layouts, and consistent institutional design.
+
+Do not replace the architecture, duplicate existing modules, or introduce Firestore as an authoritative financial or governance database.
+
+### Existing product boundaries
+
+Maintain strict separation between:
+
+1. Halal Certification Platform — certificate issuance and Sharia certification authority.
+2. ExchangeMatch™ — exchange research and comparison.
+3. Halal Exchange — project applications, exchange governance, and listing operations.
+
+Halal Exchange may consume certificates from its own Halal Certification Platform through the existing Phase 3 registry integration. It must never issue or independently manufacture Halal certificates.
+
+---
+
+# 2. PHASE 4 BUSINESS OBJECTIVE
+
+Build a comprehensive institutional project application and listing assessment portal.
+
+External digital asset projects must be able to:
+
+- Register and create project applications.
+- Submit company, project, team, token, and blockchain information.
+- Upload supporting documentation securely.
+- Save drafts and resume applications.
+- Track application status.
+- Respond to due diligence questions.
+- Submit additional evidence.
+- Receive formal listing decisions and explanations.
+
+Internal authorized teams must be able to:
+
+- Screen applications.
+- Assign reviewers.
+- Conduct five independent due diligence assessments.
+- Record findings and evidence.
+- Identify risks and conflicts of interest.
+- Request additional information.
+- Track remediation.
+- Recommend approval or rejection.
+- Submit applications to the Listing Committee.
+- Record final decisions and preserve complete audit history.
+
+**Halal certification is a necessary eligibility condition, not an automatic listing approval.**
+
+Every application must pass the five assessment pillars and authorized governance process.
+
+---
+
+# 3. FIVE-PILLAR DUE DILIGENCE FRAMEWORK
+
+Implement five independent assessment modules. Each must have separate permissions, reviewers, evidence, findings, risk ratings, and completion statuses.
+
+## Pillar 1 — Sharia Eligibility
+
+Verify:
+
+- Certificate belongs to the platform's own Halal Certification Platform.
+- Certificate is VERIFIED and currently active.
+- Certificate has not expired, been suspended, withdrawn, or invalidated.
+- Exact blockchain network matches.
+- Exact contract address matches.
+- Certificate asset identity matches the application.
+- Certificate version and methodology version are recorded.
+- Any additional Sharia-related concerns are escalated to authorized human reviewers.
+
+Record certificate ID, version, validity period, methodology, verification timestamp, and reviewer findings.
+
+Rules:
+
+- External certificates must not be treated as platform-issued certificates.
+- An applicant-entered certificate number is not proof of certification.
+- AI must never issue a fatwa or determine Sharia compliance.
+- Sharia decisions remain the responsibility of authorized human reviewers.
+- An invalid certificate must block further listing approval.
+
+## Pillar 2 — Technical Assessment
+
+Evaluate:
+
+- Blockchain architecture and network.
+- Token contract architecture and standards.
+- Token supply and issuance mechanisms.
+- Token distribution and allocation.
+- Upgradeability and administrative privileges.
+- Minting, burning, freezing, and pausing mechanisms.
+- Ownership concentration and control.
+- Project infrastructure and technical documentation.
+- Development activity and maintenance evidence.
+- Technical dependencies and integrations.
+- Known technical limitations.
+
+Record findings, evidence, risks, severity, mitigation requirements, and outcome.
+
+Never claim that an independent smart contract audit has occurred unless documented and verified evidence exists.
+
+## Pillar 3 — Legal and Regulatory Assessment
+
+Evaluate:
+
+- Legal entity and incorporation information.
+- Beneficial ownership and control.
+- Operating jurisdictions.
+- Target markets and intended users.
+- Regulatory authorizations and licensing claims.
+- Legal opinions and supporting documentation.
+- Intellectual property ownership.
+- Material disputes and disclosed investigations.
+- Token classification and jurisdictional restrictions.
+- Sanctions and restricted-party screening evidence.
+- Marketing and disclosure practices.
+
+Include jurisdiction-specific review fields.
+
+Rules:
+
+- Incorporation does not establish exchange or financial-services authorization.
+- Never invent licenses, regulatory approvals, legal opinions, or partnerships.
+- Applications must be placed on hold or rejected where authorization is uncertain or unavailable.
+- Final legal conclusions require qualified human legal review.
+
+## Pillar 4 — Security Assessment
+
+Evaluate:
+
+- Smart contract security evidence.
+- Independent audit reports, where available.
+- Known vulnerabilities and remediation.
+- Privileged access and administrative controls.
+- Key management architecture.
+- Infrastructure security documentation.
+- Incident history.
+- Business continuity and disaster recovery.
+- Security monitoring and response.
+- Third-party dependencies.
+- Known exploits and unresolved critical findings.
+
+Severity classifications:
+
+- CRITICAL
+- HIGH
+- MEDIUM
+- LOW
+- INFORMATIONAL
+
+A missing audit must be identified as missing, not represented as passed.
+
+Do not claim penetration testing or independent security audits unless actually performed.
+
+## Pillar 5 — Liquidity and Market Risk
+
+Evaluate:
+
+- Token supply and circulating supply.
+- Fully diluted valuation, where available.
+- Trading venue disclosures.
+- Historical trading volume evidence.
+- Liquidity depth and concentration.
+- Market-making arrangements and disclosures.
+- Holder concentration.
+- Token unlock schedules.
+- Vesting arrangements.
+- Insider allocations.
+- Price volatility and market manipulation risks.
+- Market dependencies and concentration.
+- Quality and reliability of market data.
+
+Clearly distinguish verified information, applicant-provided information, third-party information, and unavailable data.
+
+Never fabricate trading volume, liquidity, market capitalization, exchange partnerships, or performance statistics.
+
+This is a risk assessment, not a promise of liquidity or investment returns.
+
+---
+
+# 4. DATABASE AND DOMAIN MODEL
+
+Implement safe PostgreSQL migrations and corresponding TypeScript schema contracts.
+
+Reuse existing tables and conventions wherever possible.
+
+Create or extend entities for:
+
+- Listing applications.
+- Applicant organizations.
+- Project profiles.
+- Token and asset information.
+- Blockchain networks and contract addresses.
+- Project team members.
+- Beneficial ownership disclosures.
+- Jurisdiction declarations.
+- Application documents.
+- Due diligence assessments.
+- Pillar-specific findings.
+- Assessment evidence.
+- Reviewer assignments.
+- Clarification requests.
+- Applicant responses.
+- Risk records.
+- Remediation actions.
+- Committee reviews.
+- Listing recommendations.
+- Final listing decisions.
+- Application status history.
+- Conflicts of interest.
+- Audit events.
+
+Requirements:
+
+- Use foreign keys, indexes, constraints, and transactions.
+- Prevent duplicate applications for the same project and asset where applicable.
+- Preserve assessment and decision version history.
+- Maintain timestamps, actor identity, ownership, and status.
+- Do not overwrite historical assessments or decisions.
+- Migrations must preserve all Phase 1–3 records.
+- Do not reset or delete existing data.
+
+---
+
+# 5. APPLICANT PORTAL
+
+Create a complete bilingual applicant portal.
+
+Routes:
+
+- /portal/listings
+- /portal/listings/new
+- /portal/listings/:applicationId
+- /portal/listings/:applicationId/documents
+- /portal/listings/:applicationId/responses
+
+### Application submission workflow
+
+Implement the following structured sections:
+
+1. Project overview.
+2. Applicant company and legal entity.
+3. Beneficial ownership and management.
+4. Token and asset details.
+5. Blockchain network and contract information.
+6. Tokenomics and distribution.
+7. Technical architecture.
+8. Security disclosures.
+9. Legal and regulatory disclosures.
+10. Market and liquidity information.
+11. Official Halal certificate reference.
+12. Supporting documentation.
+13. Declarations and final submission.
+
+Requirements:
+
+- Save drafts and resume later.
+- Server-side validation for all submissions.
+- Progress indicators and missing-information alerts.
+- Explicit applicant declaration of accuracy and completeness.
+- Preserve original submitted information.
+- Prevent edits after formal submission except through authorized clarification or amendment workflows.
+- Preserve all amendments and versions.
+
+### Applicant dashboard
+
+Display:
+
+- Application reference number.
+- Project name and token symbol.
+- Submission date.
+- Current status.
+- Overall review progress.
+- Five pillar statuses.
+- Outstanding information requests.
+- Document requirements.
+- Clarification deadlines.
+- Decision history.
+- Official notifications.
+
+Applicants must only access their own organization's applications and documents.
+
+---
+
+# 6. APPLICATION WORKFLOW ENGINE
+
+Implement a server-side state machine.
+
+Statuses:
+
+- DRAFT
+- SUBMITTED
+- INITIAL_SCREENING
+- INCOMPLETE
+- UNDER_DUE_DILIGENCE
+- SHARIA_REVIEW
+- TECHNICAL_REVIEW
+- LEGAL_REVIEW
+- SECURITY_REVIEW
+- MARKET_RISK_REVIEW
+- CLARIFICATION_REQUESTED
+- APPLICANT_RESPONSE_RECEIVED
+- COMMITTEE_REVIEW
+- CONDITIONALLY_APPROVED
+- APPROVED
+- REJECTED
+- WITHDRAWN
+- ON_HOLD
+
+Define permitted transitions and authorized actors.
+
+Mandatory rules:
+
+- Applicants can create and submit applications but cannot approve them.
+- Reviewers can update only their assigned assessments.
+- Reviewers cannot approve their own assessments outside their assigned permissions.
+- Only authorized governance roles can make final decisions.
+- All five pillars must have completed valid assessments before committee approval.
+- Unresolved CRITICAL findings block approval.
+- Invalid, expired, suspended, withdrawn, or mismatched certificates block approval.
+- Missing mandatory information blocks progression.
+- Legal and jurisdictional restrictions must be respected.
+- All transitions generate audit events.
+- Unauthorized transitions are rejected server-side.
+
+Conditional approval requires explicit conditions, responsible parties, deadlines, and completion evidence.
+
+Conditional approval must never activate trading or listing.
+
+---
+
+# 7. INTERNAL DUE DILIGENCE WORKSPACE
+
+Create a dedicated internal dashboard.
+
+Include:
+
+- Application queue.
+- Advanced search and filtering.
+- Application detail workspace.
+- Project profile.
+- Certificate registry verification panel.
+- Five-pillar assessment workspace.
+- Evidence/document viewer.
+- Findings and risk register.
+- Reviewer assignment.
+- Clarification management.
+- Remediation tracking.
+- Committee decision workspace.
+- Complete audit history.
+
+Each pillar must have:
+
+- Assigned reviewer.
+- Assessment status.
+- Assessment version.
+- Findings.
+- Evidence.
+- Risk classification.
+- Required actions.
+- Reviewer comments.
+- Completion date.
+- Review and approval metadata.
+
+Assessment outcomes:
+
+- PASS
+- PASS_WITH_CONDITIONS
+- NEEDS_MORE_INFORMATION
+- FAIL
+- NOT_ASSESSED
+
+Missing evidence must never result in automatic PASS.
+
+---
+
+# 8. RISK REGISTER AND REMEDIATION
+
+Implement a centralized risk register.
+
+Each risk must include:
+
+- Risk ID.
+- Application ID.
+- Pillar.
+- Risk category.
+- Description.
+- Evidence.
+- Severity.
+- Identified by.
+- Date identified.
+- Mitigation requirements.
+- Responsible party.
+- Target completion date.
+- Current status.
+- Resolution evidence.
+- Reviewer verification.
+
+Risk statuses:
+
+- OPEN
+- MITIGATION_REQUIRED
+- IN_PROGRESS
+- PENDING_VERIFICATION
+- RESOLVED
+- ACCEPTED_BY_AUTHORIZED_COMMITTEE
+- REJECTED
+
+Only authorized governance roles may accept residual risks.
+
+Critical risks block approval until resolved or handled through an explicitly authorized and legally permissible exception. No exception may override a mandatory Sharia certificate requirement or legal prohibition.
+
+---
+
+# 9. CLARIFICATION AND APPLICANT COMMUNICATION
+
+Implement secure two-way application communication.
+
+Internal reviewers can:
+
+- Request additional information.
+- Specify the relevant pillar.
+- Explain missing information.
+- Attach document requirements.
+- Assign deadlines.
+- Mark requests mandatory or optional.
+
+Applicants can:
+
+- View requests.
+- Submit responses.
+- Upload additional documents.
+- Provide explanations.
+- Track response status.
+
+Preserve all previous requests and responses.
+
+Implement in-app notifications.
+
+Use email notification integration only if an existing configured service supports it. Do not claim email delivery if only an in-app notification has been implemented.
+
+---
+
+# 10. LISTING COMMITTEE AND FINAL GOVERNANCE
+
+Implement a formal committee decision workflow.
+
+The committee workspace must display:
+
+- Complete project profile.
+- Official certificate status.
+- All five pillar assessments.
+- Unresolved and resolved risks.
+- Clarification history.
+- Reviewer recommendations.
+- Legal and jurisdictional restrictions.
+- Conflicts of interest.
+- Supporting evidence.
+- Complete decision history.
+
+Authorized committee members can record:
+
+- APPROVE
+- APPROVE_WITH_CONDITIONS
+- REJECT
+- DEFER
+- REQUEST_MORE_INFORMATION
+
+Require:
+
+- Decision rationale.
+- Supporting evidence references.
+- Committee member identity.
+- Decision timestamp.
+- Conditions where applicable.
+- Voting or approval records according to configured governance policy.
+
+Implement configurable quorum and approval rules. Do not invent an assumed committee size or voting threshold.
+
+Support conflict-of-interest declarations and recusal. Conflicted reviewers and committee members must not participate when recusal is required by governance policy.
+
+Final decisions must be immutable historical records at the application level. Corrections require a new version or formal superseding decision, never silent overwriting.
+
+---
+
+# 11. PHASE 3 CERTIFICATE REGISTRY INTEGRATION
+
+Integrate directly with the existing Official Halal Certificate Registry.
+
+Before submission and at every relevant workflow transition, validate:
+
+- Certificate originates from the platform's own certification system.
+- Certificate is VERIFIED.
+- Certificate is active and not expired.
+- Certificate is not suspended or withdrawn.
+- Exact blockchain network matches.
+- Exact contract address matches.
+- Certificate asset identity matches the application.
+- Certificate version and methodology metadata are recorded.
+
+Revalidate certificate status before committee approval.
+
+Implement reliable server-side revalidation when certificate status changes.
+
+If a certificate becomes invalid:
+
+- Block further approval progression.
+- Mark Sharia eligibility invalid or requiring review.
+- Notify authorized reviewers.
+- Record reason and timestamp.
+- Preserve previous assessment history.
+
+Never allow applicants or ordinary reviewers to bypass registry validation.
+
+---
+
+# 12. AI-ASSISTED DUE DILIGENCE — ADVISORY ONLY
+
+Integrate the existing server-side Gemini service.
+
+AI may assist with:
+
+- Document summarization.
+- Structured metadata extraction.
+- Missing documentation detection.
+- Information inconsistency detection.
+- Evidence organization by pillar.
+- Potential risk identification.
+- Reviewer briefing summaries.
+- Draft clarification questions.
+- Comparison of submitted information across versions.
+
+Strict restrictions:
+
+- AI cannot issue fatwas.
+- AI cannot certify projects.
+- AI cannot approve or reject applications.
+- AI cannot make final legal conclusions.
+- AI cannot claim audits, licenses, certificates, or verifications exist without evidence.
+- AI-generated findings must be labeled AI-assisted and unverified.
+- Human reviewers must independently validate material findings.
+- AI output must never trigger listing approval or activation.
+
+Use server-side API calls only. Never expose Gemini credentials in the browser.
+
+Log AI requests and outcomes according to existing privacy and audit policies.
+
+---
+
+# 13. RBAC AND SECURITY
+
+Extend the existing least-privilege RBAC model.
+
+Use existing role naming conventions and add roles only when required.
+
+Support permissions for:
+
+- Application creation.
+- Application submission.
+- Applicant document management.
+- Application screening.
+- Pillar-specific review.
+- Evidence access.
+- Clarification management.
+- Risk management.
+- Reviewer assignment.
+- Committee review.
+- Final listing decisions.
+- Application administration.
+- Audit access.
+
+Suggested functional roles:
+
+- PROJECT_APPLICANT
+- LISTING_ANALYST
+- SHARIA_REVIEWER
+- TECHNICAL_REVIEWER
+- LEGAL_REVIEWER
+- SECURITY_REVIEWER
+- MARKET_RISK_REVIEWER
+- LISTING_COMMITTEE_MEMBER
+- LISTING_ADMIN
+- PLATFORM_OWNER
+
+Map roles to the existing RBAC system without granting unnecessary global permissions.
+
+Security requirements:
+
+- Server-side authorization on every endpoint.
+- Organization-level data isolation.
+- Protection against horizontal and vertical privilege escalation.
+- Existing Firebase authentication middleware.
+- Account status and role validation.
+- Protection against IDOR, injection, CSRF where applicable, XSS, and unsafe file uploads.
+- File type, size, and content validation.
+- Private document storage.
+- Short-lived signed URLs only through configured storage abstraction.
+- No unrestricted document URLs or public storage paths.
+- Protection of personal and beneficial ownership data.
+- Rate limiting and input validation.
+- Server-side secrets only.
+- Audit sensitive administrative actions.
+
+Do not weaken existing security controls.
+
+---
+
+# 14. AUDITABILITY AND DATA INTEGRITY
+
+Record:
+
+- Application creation.
+- Submission.
+- Amendments.
+- Reviewer assignments.
+- Assessment changes.
+- Evidence uploads.
+- Certificate validation.
+- Risk creation and resolution.
+- Clarification requests and responses.
+- Committee participation.
+- Votes and decisions.
+- Status transitions.
+- Administrative changes.
+
+Audit records must include actor, action, entity, timestamp, relevant before/after values, and correlation identifiers where appropriate.
+
+Use the existing audit infrastructure.
+
+Do not claim database-level immutability unless enforced by database permissions and controls.
+
+Preserve the previously identified Phase 1 audit immutability production gap rather than representing it as resolved.
+
+---
+
+# 15. PUBLIC WEBSITE INTEGRATION
+
+Integrate Phase 4 into the existing institutional website.
+
+Update relevant pages:
+
+- How to Apply.
+- Listing Requirements.
+- Due Diligence Process.
+- Governance.
+- Frequently Asked Questions.
+
+Explain the five-pillar assessment process clearly.
+
+Never expose confidential applications, internal reviewer notes, risks, committee deliberations, or private documents.
+
+Public communications must state:
+
+- Submission does not guarantee approval.
+- Halal certification does not guarantee listing.
+- Listing approval does not guarantee profits, safety, or liquidity.
+- Legal availability depends on jurisdiction.
+- The platform currently operates in DEMO_ONLY mode and does not provide live trading or custody.
+
+Do not invent listed projects, successful applications, partners, regulatory approvals, or performance statistics.
+
+---
+
+# 16. MANDATORY OPERATIONAL SAFEGUARDS
+
+Preserve existing restrictions:
+
+- Execution mode remains DEMO_ONLY.
+- No live trading.
+- No custody.
+- No deposits or withdrawals.
+- No wallet signing.
+- No margin or leverage.
+- No futures or perpetual contracts.
+- No CFDs.
+- No lending or borrowing.
+- No interest-based yield.
+- No automatic listing activation.
+- No automatic trading enablement following approval.
+
+APPROVED means only that the project has passed the configured listing governance process. It must not automatically create a live market or enable trading.
+
+The platform must continue rejecting unsupported execution modes and non-spot products.
+
+Do not represent the platform as licensed, regulated, independently audited, or production-ready unless independently verified.
+
+---
+
+# 17. BILINGUAL UX AND ACCESSIBILITY
+
+All Phase 4 interfaces must support complete English and Arabic:
+
+- Correct RTL/LTR.
+- Translated forms and validation.
+- Translated application statuses.
+- Translated risk classifications.
+- Translated assessment outcomes.
+- Translated notifications.
+- Translated dashboards and tables.
+- Proper Arabic typography.
+- Responsive layouts.
+- Accessible form labels and keyboard navigation.
+- Consistent date, number, and currency formatting.
+
+Do not leave untranslated interface labels.
+
+---
+
+# 18. MANDATORY PHASED IMPLEMENTATION SEQUENCE
+
+Complete all stages sequentially within this same development session. Do not stop for approval or create separate prompts.
+
+### Stage 1 — Repository Inspection and Architecture Integration
+
+- Inspect Phase 1–3 implementation.
+- Map schema, APIs, RBAC, authentication, audit, storage, and UI patterns.
+- Identify reusable components and integration points.
+- Preserve existing data and functionality.
+
+### Stage 2 — Database and Domain Foundation
+
+- Implement safe PostgreSQL migrations.
+- Create application, project, assessment, evidence, reviewer, risk, clarification, and committee data models.
+- Add indexes, constraints, relationships, and version history.
+- Add shared TypeScript contracts and validation schemas.
+
+### Stage 3 — Applicant Portal
+
+- Implement application creation and submission.
+- Build all application sections.
+- Implement private document upload.
+- Add applicant dashboard, draft persistence, validation, and organization-level isolation.
+
+### Stage 4 — Five-Pillar Assessment Engine
+
+- Implement five independent review workspaces.
+- Add reviewer assignments and permissions.
+- Implement evidence management, findings, outcomes, and risk classification.
+- Integrate Phase 3 certificate validation.
+
+### Stage 5 — Workflow, Clarifications, and Risk Management
+
+- Implement application state machine.
+- Add clarification requests and responses.
+- Implement remediation tracking and risk register.
+- Enforce approval blockers.
+
+### Stage 6 — Listing Committee and Governance
+
+- Implement committee workspace.
+- Add conflicts of interest and recusal.
+- Implement configurable quorum and voting policy.
+- Add formal approval, rejection, deferral, and conditional approval.
+- Preserve decision history.
+
+### Stage 7 — AI Advisory and Notifications
+
+- Integrate server-side Gemini.
+- Add document summarization, metadata extraction, missing-information detection, and reviewer briefing.
+- Enforce human decision authority.
+- Implement in-app notifications and supported email integration.
+
+### Stage 8 — Administration, Security, and Bilingual Integration
+
+- Integrate administration dashboards.
+- Complete RBAC and organization isolation.
+- Complete English/Arabic and RTL/LTR.
+- Implement security hardening and audit events.
+- Integrate public website information pages.
+
+### Stage 9 — Testing, Hardening, and Final Delivery
+
+- Run migration checks.
+- Run TypeScript compilation.
+- Run production build.
+- Test application submission and persistence.
+- Test all five assessment pillars.
+- Test certificate matching and invalidation.
+- Test permitted and forbidden state transitions.
+- Test role and organization isolation.
+- Test document authorization.
+- Test clarification and remediation.
+- Test committee decisions and conflicts of interest.
+- Test bilingual rendering.
+- Verify Phase 1–3 regression.
+- Verify DEMO_ONLY restrictions.
+- Fix errors before declaring completion.
+
+---
+
+# 19. AUTOMATED TESTS AND ACCEPTANCE CRITERIA
+
+The phase is incomplete unless the following are implemented and tested.
+
+### Application tests
+
+- Applicant can create and save a draft.
+- Applicant can submit a valid application.
+- Incomplete submissions are rejected.
+- Applicant cannot access another organization's application.
+- Applicant cannot alter submitted applications outside authorized workflows.
+
+### Certificate tests
+
+- Valid platform-issued certificate passes verification.
+- External certificate is rejected.
+- Wrong contract address is rejected.
+- Wrong blockchain network is rejected.
+- Expired certificate blocks progression.
+- Suspended or withdrawn certificate blocks progression.
+- Certificate status changes trigger revalidation.
+
+### Assessment tests
+
+- All five pillars operate independently.
+- Unauthorized reviewers cannot modify another pillar.
+- Missing evidence cannot produce automatic PASS.
+- Unresolved CRITICAL findings block approval.
+- Assessment history is preserved.
+
+### Workflow tests
+
+- Invalid state transitions are rejected.
+- Incomplete applications cannot reach committee approval.
+- All five pillars must be completed.
+- Certificate and legal restrictions cannot be bypassed.
+- Conditional approval requires explicit conditions and authorized approval.
+
+### Governance tests
+
+- Unauthorized users cannot make final decisions.
+- Conflicted members are prevented from participating where recusal applies.
+- Decision history is preserved.
+- Quorum and approval rules are enforced.
+
+### Security tests
+
+- Organization isolation is enforced.
+- IDOR attempts are rejected.
+- Unauthorized document access is rejected.
+- Sensitive information is not publicly exposed.
+- AI credentials are not exposed to the client.
+- Existing authentication and RBAC safeguards remain operational.
+
+### Regression tests
+
+- Phase 1 infrastructure and authentication remain functional.
+- Phase 2 public website remains functional.
+- Phase 3 certificate registry remains functional.
+- PostgreSQL remains authoritative.
+- DEMO_ONLY remains enforced.
+- No live trading, custody, deposits, withdrawals, or wallet signing are introduced.
+
+---
+
+# 20. FINAL DELIVERY REPORT
+
+After all nine stages are complete, provide one consolidated implementation report containing:
+
+1. Completed implementation stages.
+2. Files created and modified.
+3. Database migrations and new entities.
+4. API endpoints added or modified.
+5. Applicant portal functionality.
+6. Five-pillar assessment functionality.
+7. Workflow and governance implementation.
+8. RBAC roles and permissions.
+9. Phase 3 integration details.
+10. AI advisory functionality and restrictions.
+11. Bilingual implementation.
+12. Security controls.
+13. Automated tests executed and actual results.
+14. TypeScript and production build results.
+15. Outstanding issues and infrastructure dependencies.
+16. Explicit confirmation that DEMO_ONLY remains enforced.
+
+Clearly distinguish implemented and tested features from simulated behavior, unavailable infrastructure, and unverified external services.
+
+Never fabricate successful tests, external integrations, legal reviews, audits, or operational capabilities.
+
+**Completion standard:** Phase 4 is complete only when all nine stages are implemented, integrated, and tested, with no critical application, authorization, workflow, or regression failures.
+
+Do not begin Phase 5 automatically.
+
+Begin with Stage 1 and complete all nine stages in order.

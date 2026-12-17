@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --hx-navy: #102B46;
+  --hx-emerald: #168B74;
+  --hx-green: #22C55E;
+  --hx-white: #FFFFFF;
+  --hx-surface: #F8FAFC;
+  --hx-border: #E2E8F0;
+}
+
+@layer base {
+  html[lang="en"] body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang="ar"] body {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+  }
+
+  .font-mono-tabular {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}

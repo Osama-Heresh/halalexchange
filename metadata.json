@@ -1,0 +1,6 @@
+{
+  "name": "Halal Exchange",
+  "description": "Global Sharia-certified digital asset spot exchange foundation and architecture by Heresh Technologies USA LLC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
